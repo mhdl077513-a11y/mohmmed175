@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع بيع الفيديوهات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #3FA9F5, #0B6E4F, #F6C90E, #FFFFFF, #000000);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            10% { background-position: 100% 50%; }
+            20% { background-position: 50% 0%; }
+            30% { background-position: 0% 0%; }
+            40% { background-position: 100% 0%; }
+            50% { background-position: 50% 100%; }
+            60% { background-position: 0% 100%; }
+            70% { background-position: 100% 100%; }
+            80% { background-position: 50% 50%; }
+            90% { background-position: 25% 75%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #0B6E4F;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-btn {
+            background: #FF914D;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 15px;
+            width: 80%;
+            max-width: 400px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255, 145, 77, 0.3);
+        }
+
+        .main-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 145, 77, 0.4);
+        }
+
+        .main-btn i {
+            margin-left: 10px;
+        }
+
+        .form {
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #3FA9F5;
+            font-size: 1.1em;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #FF914D;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 145, 77, 0.3);
+        }
+
+        .btn {
+            background: #FF914D;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(255, 145, 77, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 145, 77, 0.4);
+        }
+
+        .btn i {
+            margin-left: 10px;
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .whatsapp:hover {
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .back {
+            background: #666;
+        }
+
+        .back:hover {
+            box-shadow: 0 8px 20px rgba(102, 102, 102, 0.4);
+        }
+
+        .actions {
+            margin-top: 20px;
+        }
+
+        .payment-info {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .payment-info p {
+            font-size: 1.2em;
+            margin: 15px 0;
+            color: #0B6E4F;
+        }
+
+        .payment-info i {
+            color: #F6C90E;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .main-btn {
+                width: 100%;
+                padding: 15px 20px;
+            }
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .container {
+                padding: 10px;
+            }
+            .page {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="home" class="page active">
+            <h1>مرحبا بك في موقع بيع الفيديوهات</h1>
+            <button id="shortVideosBtn" class="main-btn"><i class="fas fa-video"></i> بيع الفيديوهات القصيرة</button>
+            <button id="aiStoriesBtn" class="main-btn"><i class="fas fa-brain"></i> بيع القصص بالذكاء الاصطناعي</button>
+            <button id="paymentBtn" class="main-btn"><i class="fas fa-credit-card"></i> معرفة طرق الدفع</button>
+        </div>
+        
+        <div id="shortVideos" class="page">
+            <h1>بيع الفيديوهات القصيرة</h1>
+            <form id="shortForm" class="form">
+                <label for="shortName">الاسم الكامل</label>
+                <input type="text" id="shortName" required>
+                
+                <label for="shortPhone">رقم الهاتف</label>
+                <input type="tel" id="shortPhone" required>
+                
+                <label for="shortQuantity">الكمية (الحد الأقصى 15)</label>
+                <input type="number" id="shortQuantity" min="1" max="15" required>
+                
+                <button type="button" id="shortPrepare" class="btn">تجهيز الطلب</button>
+            </form>
+            <div id="shortActions" class="actions" style="display: none;">
+                <button id="shortCopy" class="btn"><i class="fas fa-copy"></i> نسخ المعلومات</button>
+                <button id="shortWhatsApp" class="btn whatsapp"><i class="fab fa-whatsapp"></i> إرسال إلى واتساب</button>
+                <button id="shortBack" class="btn back"><i class="fas fa-arrow-right"></i> رجوع</button>
+            </div>
+        </div>
+        
+        <div id="aiStories" class="page">
+            <h1>بيع القصص بالذكاء الاصطناعي</h1>
+            <form id="aiForm" class="form">
+                <label for="aiName">الاسم الكامل</label>
+                <input type="text" id="aiName" required>
+                
+                <label for="aiPhone">رقم الهاتف</label>
+                <input type="tel" id="aiPhone" required>
+                
+                <label for="aiQuantity">الكمية (الحد الأقصى 3)</label>
+                <input type="number" id="aiQuantity" min="1" max="3" required>
+                
+                <button type="button" id="aiPrepare" class="btn">تجهيز الطلب</button>
+            </form>
+            <div id="aiActions" class="actions" style="display: none;">
+                <button id="aiCopy" class="btn"><i class="fas fa-copy"></i> نسخ المعلومات</button>
+                <button id="aiWhatsApp" class="btn whatsapp"><i class="fab fa-whatsapp"></i> إرسال إلى واتساب</button>
+                <button id="aiBack" class="btn back"><i class="fas fa-arrow-right"></i> رجوع</button>
+            </div>
+        </div>
+        
+        <div id="payment" class="page">
+            <h1>طرق الدفع</h1>
+            <div class="payment-info">
+                <p><i class="fas fa-university"></i> 1- عبر RIB في Cash Plus</p>
+                <p><i class="fas fa-mobile-alt"></i> 2- عبر رقم الهاتف في Cash Plus فقط</p>
+            </div>
+            <button id="paymentBack" class="btn back"><i class="fas fa-arrow-right"></i> رجوع للصفحة الرئيسية</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const home = document.getElementById('home');
+            const shortVideos = document.getElementById('shortVideos');
+            const aiStories = document.getElementById('aiStories');
+            const payment = document.getElementById('payment');
+            
+            // Navigation
+            document.getElementById('shortVideosBtn').addEventListener('click', () => {
+                switchPage(home, shortVideos);
+            });
+            
+            document.getElementById('aiStoriesBtn').addEventListener('click', () => {
+                switchPage(home, aiStories);
+            });
+            
+            document.getElementById('paymentBtn').addEventListener('click', () => {
+                switchPage(home, payment);
+            });
+            
+            document.getElementById('shortBack').addEventListener('click', () => {
+                switchPage(shortVideos, home);
+                document.getElementById('shortActions').style.display = 'none';
+            });
+            
+            document.getElementById('aiBack').addEventListener('click', () => {
+                switchPage(aiStories, home);
+                document.getElementById('aiActions').style.display = 'none';
+            });
+            
+            document.getElementById('paymentBack').addEventListener('click', () => {
+                switchPage(payment, home);
+            });
+            
+            function switchPage(from, to) {
+                from.classList.remove('active');
+                to.classList.add('active');
+            }
+            
+            // Short Videos Form
+            document.getElementById('shortPrepare').addEventListener('click', () => {
+                document.getElementById('shortActions').style.display = 'block';
+            });
+            
+            document.getElementById('shortCopy').addEventListener('click', () => {
+                const name = document.getElementById('shortName').value;
+                const phone = document.getElementById('shortPhone').value;
+                const quantity = document.getElementById('shortQuantity').value;
+                const text = `الاسم الكامل: ${name}\nرقم الهاتف: ${phone}\nالكمية: ${quantity}`;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('تم نسخ المعلومات إلى الحافظة');
+                });
+            });
+            
+            document.getElementById('shortWhatsApp').addEventListener('click', () => {
+                const name = document.getElementById('shortName').value;
+                const phone = document.getElementById('shortPhone').value;
+                const quantity = document.getElementById('shortQuantity').value;
+                const message = `مرحبا، أريد طلب فيديوهات قصيرة:\nالاسم الكامل: ${name}\nرقم الهاتف: ${phone}\nالكمية: ${quantity}`;
+                const url = `https://wa.me/212669306944?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank');
+            });
+            
+            // AI Stories Form
+            document.getElementById('aiPrepare').addEventListener('click', () => {
+                document.getElementById('aiActions').style.display = 'block';
+            });
+            
+            document.getElementById('aiCopy').addEventListener('click', () => {
+                const name = document.getElementById('aiName').value;
+                const phone = document.getElementById('aiPhone').value;
+                const quantity = document.getElementById('aiQuantity').value;
+                const text = `الاسم الكامل: ${name}\nرقم الهاتف: ${phone}\nالكمية: ${quantity}`;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('تم نسخ المعلومات إلى الحافظة');
+                });
+            });
+            
+            document.getElementById('aiWhatsApp').addEventListener('click', () => {
+                const name = document.getElementById('aiName').value;
+                const phone = document.getElementById('aiPhone').value;
+                const quantity = document.getElementById('aiQuantity').value;
+                const message = `مرحبا، أريد طلب قصص بالذكاء الاصطناعي:\nالاسم الكامل: ${name}\nرقم الهاتف: ${phone}\nالكمية: ${quantity}`;
+                const url = `https://wa.me/212669306944?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
